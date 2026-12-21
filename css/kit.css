@@ -2,10 +2,10 @@
    --kit-bg: the drawer background. Keep it slightly see-through so the page shows behind it.
    --kit-ink, --kit-accent, --kit-line, --kit-font: text, highlight, borders and font. */
 :root {
-  --kit-bg: rgba(255, 255, 255, 0.94);
-  --kit-ink: #222;
-  --kit-accent: #3a7bd5;
-  --kit-line: rgba(0, 0, 0, 0.15);
+  --kit-bg: #ffffff;
+  --kit-ink: #111111;
+  --kit-accent: #00a8a8;
+  --kit-line: #111111;
   --kit-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 .kit-gear {
