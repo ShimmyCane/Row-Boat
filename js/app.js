@@ -73,9 +73,38 @@ function newGame(key) {
 
   renderRules();
   renderAll();
+  if (window.Kit) Kit.setContext("Puzzle: " + scn().title);
   setStatus(scn().trackTime
     ? "Lead the group across with the Torch! Each trip takes the time of the slower person."
     : hint());
+}
+
+// ---------- Start screen ----------
+
+function showStart(show) {
+  $("start").hidden = !show;
+  if (!show) return;
+  setStartPanel(null);
+  if (window.Kit) Kit.setContext("Start screen");
+}
+
+// Shows one of the start panels ("pick" or "how"), or the three choices when name is null.
+function setStartPanel(name) {
+  $("startChoices").hidden = name !== null;
+  $("startPick2").hidden = name !== "pick";
+  $("startHowTo").hidden = name !== "how";
+}
+
+function buildStartList() {
+  $("startList").replaceChildren(...Object.keys(SCENARIOS).map(key => {
+    const btn = el("button", "start-btn small", SCENARIOS[key].title);
+    btn.type = "button";
+    btn.addEventListener("click", () => {
+      showStart(false);
+      newGame(key);
+    });
+    return btn;
+  }));
 }
 
 function isTabActive(name) {
@@ -597,7 +626,68 @@ function boot() {
     if (e.key === "Escape") toggleSheet(false);
   });
 
+  $("startFirst").addEventListener("click", () => { showStart(false); newGame("mwgc"); });
+  $("startPick").addEventListener("click", () => setStartPanel("pick"));
+  $("startHow").addEventListener("click", () => setStartPanel("how"));
+  document.querySelectorAll("[data-back]").forEach(b => {
+    b.addEventListener("click", () => setStartPanel(null));
+  });
+  $("btnStart").addEventListener("click", () => showStart(true));
+  buildStartList();
+
   newGame("mwgc");
+  showStart(true);
 }
+
+// Settings drawer (js/kit.js) loads after this file, so it is set up once the page is parsed.
+function setupKit() {
+  Kit.init({
+    site: "River Cross",
+    version: "2.0.0",
+    date: "2026-12-21",
+    key: "rowboat",
+    log: [
+      {
+        version: "2.0.0",
+        date: "2026-12-21",
+        changes: [
+          "Restructured to the shared house style: settings drawer, notes for improvement and version log.",
+          "New start screen: play the first puzzle, pick a puzzle, or read how to play.",
+          "The settings button is now the only ⚙️. The Build tab icon is 🧩.",
+          "Added the research folder, CLAUDE.md, schematic, TODO and lessons.",
+          "Previous site kept in Archive/V1."
+        ]
+      },
+      {
+        version: "V3 (the build before 2.0.0)",
+        date: "2026-10-25",
+        changes: [
+          "Consolidated into one game with seven scenarios (the custom setup is the seventh).",
+          "Fits iPhone and iPad in both orientations. Animated rowing, step-off landings, last-ashore highlight, replay of the last landing.",
+          "Moved from the V3 folder to the repo root."
+        ]
+      },
+      {
+        version: "Repository set up",
+        date: "2026-10-08",
+        changes: ["Repository created with a README and a clean-up. The first builds are in git history."]
+      }
+    ]
+  });
+  Kit.addSection("Page", function (box) {
+    const show = el("button", "kit-btn", "🏠 Show the start screen");
+    show.type = "button";
+    show.addEventListener("click", () => { Kit.close(); showStart(true); });
+    const again = el("button", "kit-btn", "🔄 Reset this puzzle");
+    again.type = "button";
+    again.addEventListener("click", () => { Kit.close(); newGame(scenarioKey); });
+    const row = el("div", "kit-row");
+    row.append(show, again);
+    box.append(row);
+  });
+  Kit.setContext("Start screen");
+}
+
+document.addEventListener("DOMContentLoaded", setupKit);
 
 boot();

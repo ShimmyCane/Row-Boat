@@ -894,3 +894,87 @@ p { margin: 0; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Kit colours (see css/kit.css). Set on body, because kit.css loads after this file. ---------- */
+
+body {
+  --kit-bg: rgba(255, 255, 255, 0.94);
+  --kit-ink: var(--ink);
+  --kit-accent: var(--blue);
+}
+
+/* ---------- Start screen (first thing a child sees) ---------- */
+
+.home-btn { background: #fff; }
+.start {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow-y: auto;
+  background: rgba(240, 253, 250, 0.97);
+}
+.start-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 16px 18px 20px;
+  border: 3px solid var(--edge);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 6px 0 var(--edge);
+}
+.start-card h2 { margin: 0 0 6px; font-size: 1.4rem; }
+.start-card h3 { margin: 0 0 10px; font-size: 1.1rem; }
+.start-intro { margin-bottom: 14px; font-size: 1rem; }
+.start-choices, .start-list {
+  display: grid;
+  gap: 10px;
+}
+.start-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 3px solid var(--blue);
+  border-radius: 16px;
+  background: #eff6ff;
+  color: var(--blue-dark);
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-align: left;
+  box-shadow: 0 4px 0 var(--blue-dark);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.start-btn small {
+  margin-top: 2px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.start-btn.small { min-height: 52px; font-size: 1.05rem; }
+.start-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--blue-dark); }
+.start-steps { margin: 0 0 12px; padding-left: 22px; font-size: 1.05rem; }
+.start-steps li { margin-bottom: 8px; }
+.start-tip { margin-bottom: 14px; font-size: 1rem; }
+.start-back {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Portrait: keep the action row clear of the floating ⚙️ button (bottom right, from kit.css). */
+@media (max-aspect-ratio: 1/1) {
+  .row-utils { padding-right: 60px; }
+}
