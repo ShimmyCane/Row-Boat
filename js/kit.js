@@ -9,6 +9,7 @@
                 log: [{ version: '2.0.0', date: '2026-12-21', changes: ['...'] }] });
      Kit.addSection('Look', function (box) { ...fill box with controls... });
      Kit.setContext('Quarter');   // what the next note is about
+   Optional: dock: someElement  puts the ⚙️ button inside an existing row of buttons instead of floating.
    Storage: localStorage only, under the key "<key>.notes". Nothing is uploaded. */
 (function () {
   'use strict';
@@ -144,7 +145,7 @@
 
     document.body.appendChild(els.scrim);
     document.body.appendChild(els.drawer);
-    document.body.appendChild(els.gear);
+    (cfg.dock || document.body).appendChild(els.gear);
 
     els.gear.addEventListener('click', open);
     els.close.addEventListener('click', close);

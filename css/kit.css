@@ -2,10 +2,10 @@
    --kit-bg: the drawer background. Keep it slightly see-through so the page shows behind it.
    --kit-ink, --kit-accent, --kit-line, --kit-font: text, highlight, borders and font. */
 :root {
-  --kit-bg: #ffffff;
-  --kit-ink: #111111;
-  --kit-accent: #00a8a8;
-  --kit-line: #111111;
+  --kit-bg: rgba(255, 255, 255, 0.94);
+  --kit-ink: #222;
+  --kit-accent: #3a7bd5;
+  --kit-line: rgba(0, 0, 0, 0.15);
   --kit-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 .kit-gear {
@@ -17,6 +17,7 @@
 .kit-gear:focus-visible, .kit-btn:focus-visible, .kit-mini:focus-visible, .kit-close:focus-visible, .kit-text:focus-visible, .kit-select:focus-visible {
   outline: 3px solid var(--kit-accent); outline-offset: 2px;
 }
+.kit-gear.kit-docked { position: static; width: 56px; height: 56px; box-shadow: 0 4px 0 var(--kit-line); }
 .kit-scrim { position: fixed; inset: 0; z-index: 890; background: rgba(0, 0, 0, 0.18); }
 .kit-drawer {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 910;
